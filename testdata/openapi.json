@@ -1,0 +1,240 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "scanmyapi: the part of the API the CLI uses",
+    "version": "public"
+  },
+  "paths": {
+    "/api-tests/generations": {
+      "post": {}
+    },
+    "/api-tests/local-runs": {
+      "post": {}
+    },
+    "/api-tests/runner/{run_id}/fail": {
+      "post": {}
+    },
+    "/api-tests/runs": {
+      "get": {}
+    },
+    "/api-tests/runs/{run_id}": {
+      "get": {}
+    },
+    "/api-tests/runs/{run_id}/cancel": {
+      "post": {}
+    },
+    "/api-tests/runs/{run_id}/coverage": {
+      "get": {}
+    },
+    "/api-tests/runs/{run_id}/report": {
+      "get": {}
+    },
+    "/api-tests/runs/{run_id}/results": {
+      "get": {}
+    },
+    "/api-tests/suggestion-jobs": {
+      "post": {}
+    },
+    "/api-tests/suggestion-jobs/{job_id}": {
+      "get": {}
+    },
+    "/api-tests/suites": {
+      "get": {},
+      "post": {}
+    },
+    "/api-tests/suites/{suite_id}": {
+      "get": {}
+    },
+    "/api-tests/suites/{suite_id}/revisions": {
+      "post": {}
+    },
+    "/capabilities": {
+      "get": {}
+    },
+    "/health/ready": {
+      "get": {}
+    },
+    "/runner/runs/{run_id}/fail": {
+      "post": {}
+    },
+    "/scans": {
+      "get": {},
+      "post": {}
+    },
+    "/scans/{scan_id}": {
+      "get": {},
+      "delete": {},
+      "patch": {}
+    },
+    "/scans/{scan_id}/attribution": {
+      "put": {}
+    },
+    "/scans/{scan_id}/auth-checks": {
+      "post": {}
+    },
+    "/scans/{scan_id}/cancel": {
+      "post": {}
+    },
+    "/scans/{scan_id}/chains": {
+      "get": {}
+    },
+    "/scans/{scan_id}/cost": {
+      "get": {}
+    },
+    "/scans/{scan_id}/coverage": {
+      "get": {}
+    },
+    "/scans/{scan_id}/credentials": {
+      "post": {}
+    },
+    "/scans/{scan_id}/credentials/{cred_id}": {
+      "patch": {},
+      "delete": {}
+    },
+    "/scans/{scan_id}/diff": {
+      "get": {}
+    },
+    "/scans/{scan_id}/events": {
+      "get": {}
+    },
+    "/scans/{scan_id}/export": {
+      "get": {}
+    },
+    "/scans/{scan_id}/findings": {
+      "get": {}
+    },
+    "/scans/{scan_id}/findings/summary": {
+      "get": {}
+    },
+    "/scans/{scan_id}/findings/{finding_id}": {
+      "patch": {}
+    },
+    "/scans/{scan_id}/local-runs": {
+      "post": {}
+    },
+    "/scans/{scan_id}/managed-config": {
+      "put": {}
+    },
+    "/scans/{scan_id}/ownership": {
+      "get": {}
+    },
+    "/scans/{scan_id}/report.html": {
+      "get": {}
+    },
+    "/scans/{scan_id}/report.pdf": {
+      "get": {}
+    },
+    "/scans/{scan_id}/report.pentest": {
+      "get": {}
+    },
+    "/scans/{scan_id}/resource-bindings": {
+      "post": {}
+    },
+    "/scans/{scan_id}/runs": {
+      "get": {}
+    },
+    "/scans/{scan_id}/runs/{run_number}": {
+      "get": {}
+    },
+    "/scans/{scan_id}/runs/{run_number}/trace": {
+      "get": {}
+    },
+    "/scans/{scan_id}/sarif": {
+      "get": {}
+    },
+    "/scans/{scan_id}/spec": {
+      "post": {}
+    },
+    "/specs/auth-hints": {
+      "post": {}
+    },
+    "/specs/identity-pairs": {
+      "post": {}
+    },
+    "/workspace/domains": {
+      "get": {},
+      "post": {}
+    },
+    "/workspace/domains/{domain_id}": {
+      "delete": {}
+    },
+    "/workspace/domains/{domain_id}/verify": {
+      "post": {}
+    }
+  },
+  "components": {
+    "schemas": {
+      "RunRequest": {
+        "properties": {
+          "adaptive": {
+            "type": "boolean"
+          },
+          "adaptive_attempts": {
+            "type": "integer"
+          },
+          "adjudicate": {
+            "type": "boolean"
+          },
+          "agent": {
+            "type": "boolean"
+          },
+          "ai": {
+            "type": "boolean"
+          },
+          "authorized": {
+            "type": "boolean"
+          },
+          "checks": {
+            "type": "array"
+          },
+          "config_source": {},
+          "confirm": {
+            "type": "boolean"
+          },
+          "fuzz": {
+            "type": "boolean"
+          },
+          "genai_payloads": {
+            "type": "boolean"
+          },
+          "kali": {
+            "type": "boolean"
+          },
+          "level": {},
+          "llm": {
+            "type": "boolean"
+          },
+          "mutate": {
+            "type": "boolean"
+          },
+          "plan": {
+            "type": "boolean"
+          },
+          "predefined_resource_ids": {
+            "type": "object"
+          },
+          "premium": {
+            "type": "boolean"
+          },
+          "requests_per_second": {},
+          "resource_attempts": {
+            "type": "integer"
+          },
+          "resource_refine": {
+            "type": "boolean"
+          },
+          "security_review": {
+            "type": "boolean"
+          },
+          "seed": {},
+          "testssl": {
+            "type": "boolean"
+          },
+          "zap": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

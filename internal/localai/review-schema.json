@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["recommendations"],
+  "properties": {
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["finding_id", "why", "fix", "regression_test", "expected_result", "open_question"],
+        "properties": {
+          "finding_id": {"type": "string"},
+          "why": {"type": "string"},
+          "fix": {"type": "string"},
+          "regression_test": {"type": "string"},
+          "expected_result": {"type": "string"},
+          "open_question": {"type": "string"}
+        }
+      }
+    }
+  }
+}
