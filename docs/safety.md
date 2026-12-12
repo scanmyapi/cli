@@ -21,9 +21,11 @@ are part of the product, and no file, flag default or tool can turn them off.
 
   The same records are under Workspace → Domains in the web. The CLI never edits DNS or
   uploads the token for you, and a verified domain never replaces `--authorized`.
-- **Writes are opt-in.** A default scan only reads and fuzzes GET query and path
-  parameters. Tests that change target data run only with `--writes` (`passes: [writes]`),
-  and they restore or delete what they create. A level never turns writes on.
+- **Writes are off by default.** Enable them explicitly with `--writes` or
+  `passes: [writes]` only in staging or a disposable environment. No scan level
+  enables them. Some checks try to restore data or delete objects they create,
+  but cleanup can fail. Body injection tests leave any changes made by POST,
+  PUT or PATCH requests in place.
 - **Secrets are never flags.** There is no `--key` or `--secret` — they would land in
   shell history and `ps`. Use the hidden prompt, `--key-stdin` / `--secret-stdin`, or
   `SCANMYAPI_API_KEY`. Nothing the CLI prints contains a key or a credential secret.

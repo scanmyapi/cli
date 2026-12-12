@@ -95,11 +95,15 @@ scanmyapi https://api.example.com --spec openapi.yaml
 | scan with source context and file:line citations | `scanmyapi https://api.example.com . --spec openapi.yaml` |
 | add fuzzing and eligible premium checks | `--level standard` |
 | add external tools such as ZAP and Kali | `--level deep` (see [the heavy tools](docs/local-runs.md#the-heavy-tools-zap-kali)) |
-| allow tests that change target data | `--writes` |
+| allow tests that change target data in staging or a disposable environment | `--writes` |
 | add AI analysis that spends tokens | `--ai` |
 | fail CI on verified high or critical findings | `--authorized --fail-on high --verified-only` |
 
-A level never enables writes or AI. AI passes need `DEEPSEEK_API_KEY` configured
+A level never enables writes or AI. **Changes can persist after a scan.** Some
+checks attempt cleanup, but body injection tests leave changes in place.
+See [safety](docs/safety.md) before enabling writes.
+
+AI passes need `DEEPSEEK_API_KEY` configured
 on the server; unavailable passes are skipped and recorded as gaps. See
 [levels and passes](docs/levels-and-passes.md).
 

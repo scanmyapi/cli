@@ -5,7 +5,8 @@ The everyday choices are three words:
 - `--level quick|standard|deep` — how hard to look. The server expands it: quick is the
   engine only, standard adds fuzzing (and premium checks when entitled), deep adds ZAP,
   Kali, lead confirmation and the testssl.sh TLS audit.
-- `--writes` — allow tests that change target data. A level never implies it.
+- `--writes` — allow tests that change target data. Writes are off by default.
+  Changes can persist, so enable them only in staging or a disposable environment.
 - `--ai` — the AI passes that fit the level (risk plan, verdicts, security review); it
   spends tokens. The AI passes need `DEEPSEEK_API_KEY` set on the server; without it they
   are skipped (the scan still runs).
@@ -34,7 +35,7 @@ The individual pass flags are advanced and mirror the server's `RunRequest`:
 
 | flag | does |
 | --- | --- |
-| `--writes` | change target data: write oracle, mass assignment, race, seeded BOLA, body-field fuzzing (restores and cleans up after itself) |
+| `--writes` | Enable write authorization, mass assignment, race, seeded BOLA and body injection tests. Some checks attempt cleanup. Changes from POST, PUT or PATCH body injection tests can persist. See [safety](safety.md). |
 | `--llm` | prompt chat-shaped endpoints the target fronts — each prompt is billed to the target owner's model account, under a separate small cap (`LLM_REQUEST_BUDGET`) |
 | `--fuzz` | schema fuzzing of request inputs |
 | `--premium` | premium checks (needs entitlement) |

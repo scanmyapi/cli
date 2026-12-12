@@ -54,7 +54,7 @@ usage: scanmyapi [URL] [DIR] [flags]      scan an API; the everyday form
                 --baseline-run N --require-complete --min-exercised PCT
                 --output table|json|github|junit
                 --level quick|standard|deep   how hard to look (default quick)
-                --writes   allow tests that change target data
+                --writes   allow tests that change target data (changes can persist)
                 --ai   use AI passes (spends tokens)
                 --spec FILE --new --config FILE --no-config
 

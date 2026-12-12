@@ -53,8 +53,8 @@ func passField(name string) (string, bool) {
 // usage. A pass that saves time is never described as "enable the X pass": the
 // cost to the target or the tokens is the part that matters.
 var PassHelp = map[string]string{
-	"writes":          "allow tests that change target data: write oracle, mass assignment, race, seeded BOLA, body-field fuzzing (restores/cleans up after itself)",
-	"llm":             "send prompts to chat-shaped endpoints the target fronts — each is billed to the target owner's model tokens, under a separate cap",
+	"writes":          "allow tests that change target data (off by default). Changes can persist after the scan. Use only in staging or a disposable environment",
+	"llm":             "unavailable in this release (no prompt checks). Where supported, opt in separately from --ai. Prompts have a separate cap and bill the target owner's model account",
 	"fuzz":            "schema fuzzing of request inputs",
 	"premium":         "premium checks (needs entitlement)",
 	"zap":             "OWASP ZAP active scan — slow, far more traffic than the request budget",

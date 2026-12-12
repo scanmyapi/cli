@@ -24,6 +24,13 @@ func TestRunHelpListsThePassesAndExitsZero(t *testing.T) {
 	if !strings.Contains(out, "--writes") || !strings.Contains(out, "change target data") {
 		t.Fatalf("help should describe --writes:\n%s", out)
 	}
+	if !strings.Contains(out, "Changes can persist") || !strings.Contains(out, "staging") {
+		t.Errorf("help should warn about persistent writes and recommend staging:\n%s", out)
+	}
+	if !strings.Contains(out, "--llm") || !strings.Contains(out, "no prompt checks") ||
+		!strings.Contains(out, "separate cap") || !strings.Contains(out, "target owner's model account") {
+		t.Errorf("help should explain LLM availability and billing:\n%s", out)
+	}
 	if !strings.Contains(out, "advanced passes (also enabled by levels where applicable):") {
 		t.Errorf("the passes should have their own group:\n%s", out)
 	}
